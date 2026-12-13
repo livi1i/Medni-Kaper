@@ -17,6 +17,7 @@
     <symbol id="phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 18 18 0 0 1-7.8-2.8 18 18 0 0 1-5.5-5.5 18 18 0 0 1-2.8-7.9A2 2 0 0 1 5.7 3h3a2 2 0 0 1 2 1.7l.5 2.8a2 2 0 0 1-.5 2.1l-1.3 1.3a14 14 0 0 0 4 4l1.3-1.3a2 2 0 0 1 2.1-.5l3.5.8a2 2 0 0 1 1.7 2z"/></symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
     <symbol id="telegram" viewBox="0 0 24 24"><path d="m3 11 18-7-4 16-6-5-3 3v-5l9-6-9 5z"/></symbol>
+    <symbol id="vk" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M13.1 18.5c-7 0-11-4.8-11.2-13h3.5c.1 5.9 2.7 8.4 4.7 8.9V5.5h3.3v5.1c2-.2 4.1-2.5 4.8-5.1h3.3c-.6 3.2-2.9 5.5-4.5 6.4 1.6.7 4.2 2.8 5.1 6.6h-3.6c-.8-2.5-2.7-4.4-5.1-4.7v4.7z"/></symbol>
   </svg>
   <a class="skip" href="#main">К&nbsp;содержанию</a>
   <header class="header site-header">
@@ -25,11 +26,15 @@
         <img src="assets/logo.webp" alt="" width="62" height="62">
         <span class="brand-name"><span>Медный</span> <span>Капер</span></span>
       </a>
-      <button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" hidden>Меню <span aria-hidden="true"></span></button>
+      <button class="menu-toggle" type="button" aria-label="Меню" aria-controls="navigation" aria-expanded="false" hidden><span class="menu-label">Меню</span><span class="menu-icon" aria-hidden="true"></span></button>
       <nav id="navigation" aria-label="Разделы сайта">
         <a href="#about"><span>О&nbsp;специалисте</span></a><a href="#service"><span>Обслуживание</span></a><a href="#faq"><span>Вопросы</span></a><a href="#contact"><span>Контакты</span></a>
       </nav>
-      <a class="button secondary header-phone" href="tel:+79532331616" aria-label="Позвонить по номеру +7 953 233-16-16"><svg class="icon " aria-hidden="true"><use href="#phone"></use></svg></a>
+      <div class="header-actions">
+        <a class="button secondary header-action" href="tel:+79532331616" aria-label="Позвонить по номеру +7 953 233-16-16"><svg class="icon" aria-hidden="true"><use href="#phone"></use></svg></a>
+        <a class="button secondary header-action" href="https://t.me/PANDI_KO" aria-label="Написать в Telegram"><svg class="icon" aria-hidden="true"><use href="#telegram"></use></svg></a>
+        <button class="button secondary header-action vk-button" type="button" aria-label="ВКонтакте" data-vk-placeholder><svg class="icon" aria-hidden="true"><use href="#vk"></use></svg></button>
+      </div>
     </div>
   </header>
   <main id="main">
@@ -45,12 +50,12 @@
           </div>
         </div>
         <div class="hero-visual media-frame">
-          <img src="assets/hero.webp" alt="Профессиональная кофемашина с портафильтром готовит эспрессо" width="1440" height="570" fetchpriority="high">
+          <img src="assets/hero.webp" alt="Профессиональная кофемашина с портафильтром готовит эспрессо" width="1536" height="608" fetchpriority="high">
         </div>
       </div>
     </section>
     <section class="about section" id="about" aria-labelledby="about-title">
-      <div class="tear-next" aria-hidden="true"></div>
+      <div class="sheet-surface" aria-hidden="true"></div>
       <div class="wrap about-inner">
         <figure><img src="assets/about-paper.webp" alt="Гравюра с двухгруппной кофемашиной на потёртом листе" width="685" height="548" loading="lazy"></figure>
         <div>
@@ -61,6 +66,7 @@
       </div>
     </section>
     <section class="section service" id="service" aria-labelledby="service-title">
+      <div class="sheet-surface" aria-hidden="true"></div>
       <div class="wrap">
         <h2 id="service-title">Диагностика, ремонт и&nbsp;обслуживание</h2>
         <div class="cards">
@@ -121,6 +127,7 @@
       </div>
     </section>
     <section class="section faq" id="faq" aria-labelledby="faq-title">
+      <div class="sheet-surface" aria-hidden="true"></div>
       <div class="wrap split">
         <h2 id="faq-title">Частые вопросы</h2>
         <div class="questions">
@@ -132,19 +139,36 @@
       </div>
     </section>
     <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="sheet-surface" aria-hidden="true">
+        <picture class="contact-scene">
+          <source media="(max-width: 640px)" srcset="assets/contact-scene-mobile.webp">
+          <img src="assets/contact-scene.webp" alt="" width="2172" height="512" loading="lazy">
+        </picture>
+      </div>
       <div class="wrap split">
         <div><h2 id="contact-title">Контакты</h2><p>Позвоните или&nbsp;напишите, чтобы обсудить оборудование.</p></div>
         <div class="contact-links">
           <a class="button secondary contact-phone" href="tel:+79532331616"><svg class="icon" aria-hidden="true"><use href="#phone"></use></svg><span>+7 953 233-16-16</span></a>
           <a class="button primary parchment" href="https://t.me/PANDI_KO"><svg class="icon " aria-hidden="true"><use href="#telegram"></use></svg><span>Telegram <small>@PANDI_KO</small></span><svg class="icon arrow" aria-hidden="true"><use href="#arrow"></use></svg></a>
+          <button class="button secondary vk-button" type="button" data-vk-placeholder><svg class="icon" aria-hidden="true"><use href="#vk"></use></svg><span>ВКонтакте</span></button>
         </div>
       </div>
-      <picture class="contact-scene" aria-hidden="true">
-        <source media="(max-width: 640px)" srcset="assets/contact-scene-mobile.webp">
-        <img src="assets/contact-scene.webp" alt="" width="1760" height="416" loading="lazy">
-      </picture>
     </section>
   </main>
-  <footer class="site-footer"><div class="wrap footer-inner"><span>Медный Капер</span><a class="button secondary" href="#top">Наверх <span class="arrow" aria-hidden="true">↑</span></a></div></footer>
+  <footer class="site-footer">
+    <div class="sheet-surface" aria-hidden="true"></div>
+    <div class="wrap footer-inner">
+      <span>Медный Капер</span>
+      <nav class="footer-nav" aria-label="Разделы сайта в подвале">
+        <a href="#about">О&nbsp;специалисте</a>
+        <a href="#service">Обслуживание</a>
+        <a href="#faq">Вопросы</a>
+        <a href="#contact">Контакты</a>
+      </nav>
+      <a class="button secondary" href="#top">Наверх <span class="arrow" aria-hidden="true">↑</span></a>
+    </div>
+    <p class="wrap footer-notice">© 2026 Все права защищены. Материалы сайта носят информационный характер и&nbsp;не&nbsp;являются публичной офертой.</p>
+  </footer>
+  <div class="vk-notice" id="vk-notice" role="status"></div>
 </body>
 </html>

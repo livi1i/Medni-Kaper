@@ -1,7 +1,6 @@
 const menu = document.querySelector('.menu-toggle');
-const navigation = document.getElementById('navigation');
 const header = menu.closest('.site-header');
-const pointerMotion = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 function setMenu(open) {
   menu.setAttribute('aria-expanded', String(open));
@@ -9,13 +8,30 @@ function setMenu(open) {
 
 menu.hidden = false;
 menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') === 'false'));
-navigation.addEventListener('click', (event) => {
-  const link = event.target.closest('a');
-  if (!link || menu.offsetParent === null) return;
-  setMenu(false);
+function scrollToSection(destination, behavior) {
+  if (destination.id === 'top') {
+    window.scrollTo({ top: 0, behavior });
+  } else {
+    destination.scrollIntoView({ behavior, block: 'start' });
+  }
+}
+
+function clearFragment() {
+  if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+}
+
+document.addEventListener('click', (event) => {
+  if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  const link = event.target.closest('a[href^="#"]');
+  if (!link) return;
   const destination = document.getElementById(link.hash.slice(1));
+  if (!destination) return;
+  event.preventDefault();
+  setMenu(false);
   destination.setAttribute('tabindex', '-1');
   destination.focus({ preventScroll: true });
+  scrollToSection(destination, reducedMotion.matches ? 'instant' : 'smooth');
+  clearFragment();
 });
 header.addEventListener('keydown', (event) => {
   if (event.key !== 'Escape' || menu.getAttribute('aria-expanded') !== 'true') return;
@@ -27,19 +43,19 @@ document.documentElement.classList.add('fixed-header');
 const updateHeader = () => header.classList.toggle('is-scrolled', window.scrollY > 24);
 updateHeader();
 window.addEventListener('scroll', updateHeader, { passive: true });
+window.addEventListener('load', () => {
+  const destination = document.getElementById(location.hash.slice(1));
+  if (!destination) return;
+  scrollToSection(destination, 'instant');
+  clearFragment();
+}, { once: true });
 
-const resetHeaderMotion = () => {
-  header.style.removeProperty('--pointer-x');
-  header.style.removeProperty('--pointer-y');
-};
-
-header.addEventListener('pointermove', (event) => {
-  if (!pointerMotion.matches || event.pointerType !== 'mouse') return;
-  const { left, top, width, height } = header.getBoundingClientRect();
-  const x = Math.max(-1, Math.min(1, (event.clientX - left) / width * 2 - 1));
-  const y = Math.max(-1, Math.min(1, (event.clientY - top) / height * 2 - 1));
-  header.style.setProperty('--pointer-x', (x * 7) + 'px');
-  header.style.setProperty('--pointer-y', (y * 4) + 'px');
-}, { passive: true });
-header.addEventListener('pointerleave', resetHeaderMotion);
-pointerMotion.addEventListener('change', resetHeaderMotion);
+const vkNotice = document.getElementById('vk-notice');
+let vkNoticeTimer;
+for (const button of document.querySelectorAll('[data-vk-placeholder]')) {
+  button.addEventListener('click', () => {
+    window.clearTimeout(vkNoticeTimer);
+    vkNotice.textContent = 'Ссылка ВКонтакте пока не добавлена.';
+    vkNoticeTimer = window.setTimeout(() => { vkNotice.textContent = ''; }, 4500);
+  });
+}
