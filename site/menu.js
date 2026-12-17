@@ -1,5 +1,6 @@
 const menu = document.querySelector('.menu-toggle');
 const header = menu.closest('.site-header');
+const contactDialog = document.getElementById('contact-dialog');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 function setMenu(open) {
@@ -16,22 +17,25 @@ function scrollToSection(destination, behavior) {
   }
 }
 
-function clearFragment() {
-  if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
-}
-
 document.addEventListener('click', (event) => {
   if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   const link = event.target.closest('a[href^="#"]');
   if (!link) return;
+  if (link.hasAttribute('data-contact-dialog') && contactDialog?.showModal) {
+    event.preventDefault();
+    setMenu(false);
+    contactDialog.showModal();
+    return;
+  }
   const destination = document.getElementById(link.hash.slice(1));
   if (!destination) return;
   event.preventDefault();
   setMenu(false);
   destination.setAttribute('tabindex', '-1');
   destination.focus({ preventScroll: true });
+  if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
   scrollToSection(destination, reducedMotion.matches ? 'instant' : 'smooth');
-  clearFragment();
+
 });
 header.addEventListener('keydown', (event) => {
   if (event.key !== 'Escape' || menu.getAttribute('aria-expanded') !== 'true') return;
@@ -43,19 +47,17 @@ document.documentElement.classList.add('fixed-header');
 const updateHeader = () => header.classList.toggle('is-scrolled', window.scrollY > 24);
 updateHeader();
 window.addEventListener('scroll', updateHeader, { passive: true });
+const initialFragment = location.hash;
 window.addEventListener('load', () => {
+  if (location.hash !== initialFragment) return;
   const destination = document.getElementById(location.hash.slice(1));
   if (!destination) return;
   scrollToSection(destination, 'instant');
-  clearFragment();
+
 }, { once: true });
 
-const vkNotice = document.getElementById('vk-notice');
-let vkNoticeTimer;
-for (const button of document.querySelectorAll('[data-vk-placeholder]')) {
-  button.addEventListener('click', () => {
-    window.clearTimeout(vkNoticeTimer);
-    vkNotice.textContent = 'Ссылка ВКонтакте пока не добавлена.';
-    vkNoticeTimer = window.setTimeout(() => { vkNotice.textContent = ''; }, 4500);
-  });
-}
+
+matchMedia('(min-width: 801px)').addEventListener('change', () => setMenu(false));
+document.addEventListener('click', (event) => {
+  if (menu.getAttribute('aria-expanded') === 'true' && !header.contains(event.target)) setMenu(false);
+});
