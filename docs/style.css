@@ -797,3 +797,37 @@ details[open] .chevron { transform: translateY(3px) rotate(225deg) }
   }
   .equipment-card .equipment-actions { align-self: end }
 }
+
+.service .card.feature {
+  display:grid; grid-template: auto / 37% minmax(0,1fr);
+  margin-top:clamp(12px,2vw,28px); align-items:center;
+}
+.service .feature .card-copy { display:flex; grid-row:auto; padding:clamp(20px,3vw,46px) }
+.service .feature .service-visual { width:100%; aspect-ratio:auto; align-self:stretch }
+.feature .service-visual::before { content:""; display:block; aspect-ratio:1.12 }
+.feature .service-visual img { position:absolute; inset:0; height:100%; object-fit:cover; mask-image:linear-gradient(to right,black 76%,transparent) }
+.feature img[src$=".jpg"] { object-position:50% 30% }
+.feature .service-visual img[src$="/overhaul-square.png"] {
+  mask-image: linear-gradient(to right, black 86%, transparent);
+}
+.feature .card-copy p { margin:12px 0 0; max-width:72ch }
+.service .feature .card-copy .service-action { align-self:start; margin-top:20px; width:auto }
+.questions details ul { padding:0 22px 18px 36px; margin:0 }
+.questions li + li { margin-top:8px }
+.questions li::marker { color:#e4aa78 }
+.questions summary span:first-child { min-width:0 }
+@media(max-width:1000px){
+  .service .card.feature { display:block }
+  .feature .service-visual img { mask-image:linear-gradient(black 75%,transparent) }
+  .feature .service-visual img[src$="/overhaul-square.png"] { mask-image:linear-gradient(black 84%,transparent) }
+  .feature .service-visual::before { aspect-ratio:1.45 }
+  .service .feature .card-copy { padding:18px }
+  .service .feature .card-copy .service-action { width:100% }
+}
+@media(max-width:800px){
+  .service .cards { grid-template-columns:1fr }
+}
+@media (pointer:fine) {
+  body { cursor:url("assets/needle.svg") 2 2,auto }
+  :is(a,button,summary, .button.menu-toggle:not([hidden])) { cursor:url("assets/needle-link.svg") 2 2,pointer }
+}
